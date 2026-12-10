@@ -1,0 +1,56 @@
+name: fastmath
+version: '1.0.0'
+summary: Mental arithmetic game for GNOME
+description: |
+  Practise addition, subtraction, multiplication and division, compare
+  numbers, decimals and fractions, or say which fraction of a picture was
+  eaten or is left. Pick a level and a time limit, answer up to 60
+  questions and compete against your best scores. Practice rounds ask the
+  facts you get wrong or answer slowly more often, and the Progress view
+  shows how each one is going.
+license: GPL-3.0-or-later
+grade: stable
+confinement: strict
+base: core26
+
+apps:
+  fastmath:
+    extensions: [gnome]
+    command: usr/bin/fastmath
+    desktop: usr/share/applications/io.github.nacho.fastmath.desktop
+    common-id: io.github.nacho.fastmath
+    plugs:
+      - audio-playback
+      - gsettings
+
+slots:
+  fastmath:
+    interface: dbus
+    bus: session
+    name: io.github.nacho.fastmath
+
+parts:
+  fastmath:
+    source: .
+    plugin: meson
+    meson-parameters:
+      - --prefix=/usr
+      - --buildtype=release
+    build-packages:
+      - curl
+      - libgtk-4-dev
+      - libadwaita-1-dev
+      - gettext
+      - desktop-file-utils
+      - appstream
+    override-pull: |
+      craftctl default
+      curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --default-toolchain stable
+      export PATH="$HOME/.cargo/bin:$PATH"
+      cargo fetch --manifest-path ${CRAFT_PART_SRC}/Cargo.toml
+    override-build: |
+      export PATH="$HOME/.cargo/bin:$PATH"
+      meson setup ${CRAFT_PART_SRC} --prefix=/usr --buildtype=release
+      ninja
+      DESTDIR=${CRAFT_PART_INSTALL} ninja install
+    parse-info: [usr/share/metainfo/io.github.nacho.fastmath.metainfo.xml]
