@@ -79,6 +79,24 @@
   </provides>
 
   <releases>
+    <release version="1.0.0" date="2026-12-10">
+      <description translate="no">
+        <p>Added</p>
+        <ul>
+          <li>A comparison mode: decide if one side is less than, equal to or greater than the other, with whole numbers, decimals, fractions or calculations</li>
+          <li>A fractions mode: say which fraction of a pizza, a chocolate bar or a grid was eaten or is left</li>
+          <li>Practice rounds that ask more often the facts you get wrong or answer slowly, and show the right answer after a mistake</li>
+          <li>A Progress view with the practice history of each operation</li>
+          <li>An option to forget the practice history</li>
+          <li>Galician and Italian translations</li>
+        </ul>
+        <p>Improved</p>
+        <ul>
+          <li>The save button is shown for a remembered name</li>
+          <li>Updated Spanish translation</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.1.0" date="2026-11-21">
       <description translate="no">
         <ul>
